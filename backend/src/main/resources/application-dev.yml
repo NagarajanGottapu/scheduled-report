@@ -1,0 +1,15 @@
+spring:
+  jpa:
+    show-sql: false
+
+app:
+  mail:
+    provider: ${APP_MAIL_PROVIDER:mock}
+  storage:
+    provider: ${APP_STORAGE_PROVIDER:local}
+  seed:
+    demo-users: ${APP_SEED_DEMO_USERS:true}
+
+logging:
+  level:
+    com.growfin.scheduledreport: INFO
