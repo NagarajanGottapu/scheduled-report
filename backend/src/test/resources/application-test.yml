@@ -1,0 +1,45 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:scheduled_reports_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: false
+  rabbitmq:
+    listener:
+      simple:
+        auto-startup: false
+
+management:
+  health:
+    rabbit:
+      enabled: false
+    mail:
+      enabled: false
+
+app:
+  jwt:
+    secret: test-only-secret-key-must-be-at-least-32-bytes-long!
+    expiration-minutes: 30
+  scheduler:
+    enabled: false
+  outbox:
+    enabled: false
+  mail:
+    provider: mock
+    from: test@example.com
+  storage:
+    provider: memory
+  seed:
+    demo-users: true
+    admin-password: test-admin-password
+    manager-password: test-manager-password
+    viewer-password: test-viewer-password
