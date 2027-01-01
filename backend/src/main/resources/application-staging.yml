@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 20
+
+app:
+  outbox:
+    enabled: ${APP_OUTBOX_ENABLED:true}
+  mail:
+    provider: ${APP_MAIL_PROVIDER:smtp}
+  storage:
+    provider: ${APP_STORAGE_PROVIDER:minio}
+  seed:
+    demo-users: false
+
+logging:
+  level:
+    root: INFO
+    com.growfin.scheduledreport: INFO
