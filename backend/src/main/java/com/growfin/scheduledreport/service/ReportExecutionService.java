@@ -113,7 +113,9 @@ public class ReportExecutionService {
                     || (run.getDeliverySnapshot() == DeliveryType.EMAIL && run.getEmailSentAt() == null);
 
             if (needsArtifact) {
-                Path privateTempDir = Files.createTempDirectory("sr-report-");
+                Path appTempRoot = Path.of(appProperties.storage().localDir()).toAbsolutePath().normalize().resolve(".tmp");
+                Files.createDirectories(appTempRoot);
+                Path privateTempDir = Files.createTempDirectory(appTempRoot, "sr-report-");
                 privateTempDir.toFile().setReadable(true, true);
                 privateTempDir.toFile().setWritable(true, true);
                 privateTempDir.toFile().setExecutable(true, true);
