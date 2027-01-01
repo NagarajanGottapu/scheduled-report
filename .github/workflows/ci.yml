@@ -48,7 +48,7 @@ jobs:
               echo "ERROR: Commit message does not follow Conventional Commits: $line" >&2
               INVALID=1
             fi
-          done < <(git log --format='%s' "$BASE_SHA..$HEAD_SHA")
+          done < <(git log --no-merges --format='%s' "$BASE_SHA..$HEAD_SHA")
           if [ "$INVALID" -ne 0 ]; then
             exit 1
           fi
