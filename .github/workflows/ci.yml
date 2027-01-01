@@ -144,7 +144,7 @@ jobs:
     env:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL || 'https://sonarcloud.io' }}
-      SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION || 'NagarajanGottapu' }}
+      SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION || 'nagarajangottapu' }}
       SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY || 'NagarajanGottapu_scheduled-report' }}
     steps:
       - name: Checkout repository
