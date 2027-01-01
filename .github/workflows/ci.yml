@@ -137,6 +137,7 @@ jobs:
     env:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL || 'https://sonarcloud.io' }}
+      SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION || 'NagarajanGottapu' }}
       SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY || 'NagarajanGottapu_scheduled-report' }}
     steps:
       - name: Checkout repository
@@ -163,12 +164,14 @@ jobs:
           if [ -d "src/test/java" ] && [ -n "$(find src/test/java -name '*Test.java' 2>/dev/null)" ]; then
             ./mvnw -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
               -Dsonar.projectKey="$SONAR_PROJECT_KEY" \
+              -Dsonar.organization="$SONAR_ORGANIZATION" \
               -Dsonar.host.url="$SONAR_HOST_URL" \
               -Dsonar.token="$SONAR_TOKEN"
           else
             echo "No tests yet on this incremental PR; compiling and scanning main sources."
             ./mvnw -B test-compile org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
               -Dsonar.projectKey="$SONAR_PROJECT_KEY" \
+              -Dsonar.organization="$SONAR_ORGANIZATION" \
               -Dsonar.host.url="$SONAR_HOST_URL" \
               -Dsonar.token="$SONAR_TOKEN"
           fi
