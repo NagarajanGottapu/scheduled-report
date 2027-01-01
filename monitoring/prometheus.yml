@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 10s
+
+scrape_configs:
+  - job_name: scheduled-report-backend
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - backend-1:8080
+          - backend-2:8080

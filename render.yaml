@@ -1,0 +1,73 @@
+# Render Blueprint for Project 05 — Scheduled Report
+# Docs: https://render.com/docs/blueprint-spec
+# Deploy via Render Dashboard -> New -> Blueprint -> connect this GitHub repo.
+
+databases:
+  - name: scheduled-report-db
+    databaseName: scheduled_reports
+    user: report_app
+    plan: free
+
+services:
+  - type: web
+    name: scheduled-report-backend
+    runtime: docker
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
+          name: scheduled-report-db
+          property: connectionString
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: APP_CORS_ALLOWED_ORIGINS
+        sync: false # Set to your Render frontend URL (e.g. https://scheduled-report-ui.onrender.com)
+      - key: APP_QUEUE_MODE
+        value: in-process # Switch to "rabbit" if using an external RabbitMQ broker (e.g. CloudAMQP)
+      - key: APP_OUTBOX_ENABLED
+        value: "false"
+      - key: APP_MAIL_PROVIDER
+        value: smtp
+      - key: SMTP_HOST
+        sync: false # e.g. smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_AUTH
+        value: "true"
+      - key: SMTP_STARTTLS
+        value: "true"
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: APP_STORAGE_PROVIDER
+        value: local
+      - key: APP_SEED_DEMO_USERS
+        value: "true"
+      - key: APP_DEMO_ADMIN_PASSWORD
+        sync: false
+      - key: APP_DEMO_MANAGER_PASSWORD
+        sync: false
+      - key: APP_DEMO_VIEWER_PASSWORD
+        sync: false
+
+  - type: web
+    name: scheduled-report-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false # Set to https://<your-backend-service>.onrender.com/api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

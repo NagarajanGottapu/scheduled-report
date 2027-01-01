@@ -1,0 +1,39 @@
+# Zero-Docker local preview profile: H2 (PostgreSQL mode) + in-process async queue + local disk storage + mock email
+spring:
+  datasource:
+    url: jdbc:h2:mem:scheduled_reports_local;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
+      - org.springframework.boot.autoconfigure.mail.MailSenderAutoConfiguration
+
+management:
+  health:
+    rabbit:
+      enabled: false
+    mail:
+      enabled: false
+
+app:
+  queue:
+    mode: in-process
+  outbox:
+    enabled: false
+  scheduler:
+    enabled: true
+    poll-interval-ms: 10000
+  mail:
+    provider: mock
+  storage:
+    provider: local
+    local-dir: ./data/reports
+  seed:
+    demo-users: true

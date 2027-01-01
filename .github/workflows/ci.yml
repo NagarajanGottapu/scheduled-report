@@ -120,7 +120,7 @@ jobs:
       - name: Run PIT mutation coverage (>=60% on service layer)
         run: |
           if [ -d "src/test/java/com/growfin/scheduledreport/service" ]; then
-            ./mvnw -B org.pitest:pitest-maven:mutationCoverage
+            ./mvnw -B test-compile org.pitest:pitest-maven:mutationCoverage
           else
             echo "Service tests not yet added on this incremental PR; skipping PIT."
           fi
