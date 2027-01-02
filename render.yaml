@@ -31,22 +31,16 @@ services:
         value: in-process # Switch to "rabbit" if using an external RabbitMQ broker (e.g. CloudAMQP)
       - key: APP_OUTBOX_ENABLED
         value: "false"
+      - key: MANAGEMENT_HEALTH_RABBIT_ENABLED
+        value: "false"
+      - key: MANAGEMENT_HEALTH_MAIL_ENABLED
+        value: "false"
       - key: APP_MAIL_PROVIDER
-        value: smtp
-      - key: SMTP_HOST
-        sync: false # e.g. smtp.gmail.com
-      - key: SMTP_PORT
-        value: "587"
-      - key: SMTP_AUTH
-        value: "true"
-      - key: SMTP_STARTTLS
-        value: "true"
-      - key: SMTP_USERNAME
-        sync: false
-      - key: SMTP_PASSWORD
-        sync: false
+        value: brevo
+      - key: BREVO_API_KEY
+        sync: false # Free tier HTTPS API (300 emails/day, works on Render Free Tier)
       - key: MAIL_FROM
-        sync: false
+        sync: false # Must match your verified sender email in Brevo
       - key: APP_STORAGE_PROVIDER
         value: local
       - key: APP_SEED_DEMO_USERS
